@@ -97,7 +97,7 @@ daruma,otoshi,cat,kitty,sweets,candy,timing,hammer,stack,balance,tap,casual,cute
 |---|---|
 | サポート URL（必須） | https://kaze-application.kazeellegard.workers.dev/en/apps/neko-daruma/ （英語のページ） |
 | マーケティング URL | https://kaze-application.kazeellegard.workers.dev/ （日本語版と同じ。AdMob が app-ads.txt を確認するので入れておく） |
-| プライバシーポリシー URL（必須・「App 情報」の欄） | https://kazeellegard-dev.github.io/daruma_game/privacy.html （日本語版と同じ） |
+| プライバシーポリシー URL（必須・「App 情報」の欄） | https://kaze-application.kazeellegard.workers.dev/en/policy/ （共通ページの英語版。2026-11-05 に変更） |
 
 ## 8. App Review に関する情報（審査メモ・英語）
 

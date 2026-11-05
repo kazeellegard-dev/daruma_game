@@ -1,10 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Run manually only ("Run workflow" on the Actions page).
+# The repository is private since 2026-11-05, and GitHub Pages is not available
+# for private repositories on the free plan, so pushes no longer deploy.
+# If the repository goes public again (or the plan changes), set
+# Settings > Pages > Source to "GitHub Actions" and run this workflow.
 on:
-  push:
-    branches:
-      - main
-      - claude/jolly-rubin-n62bdw
   workflow_dispatch:
 
 permissions:

@@ -73,7 +73,7 @@ App Store Connect の各欄にそのまま貼り付けられるように、文�
 | 項目 | URL |
 |---|---|
 | サポート URL（必須） | https://kaze-application.kazeellegard.workers.dev/apps/neko-daruma/ |
-| プライバシーポリシー URL（必須） | https://kazeellegard-dev.github.io/daruma_game/privacy.html （KAZE Application サイトの共通ページは「ATT を使わない」と書いてあり食い違うため、2026-10-16 にこのアプリ専用のページへ変更） |
+| プライバシーポリシー URL（必須） | https://kaze-application.kazeellegard.workers.dev/policy/ （2026-11-05 に変更。リポジトリを Private にすると GitHub Pages の `privacy.html` が見られなくなるため。共通ページは 2026-10-26 の更新で「ねこだるまおとしは ATT で許可を聞く」「Unity Ads にも広告を依頼する」と書かれたので、食い違いはなくなった） |
 | マーケティング URL | https://kaze-application.kazeellegard.workers.dev/ （AdMob が app-ads.txt を確認するので入れておく） |
 
 KAZE Application サイトに載せる内容は `store/kaze-application/HANDOFF.md` にまとめています。

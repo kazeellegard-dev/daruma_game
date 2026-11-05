@@ -151,16 +151,11 @@ Web 版は、URL の最後に `?lang=en` / `?lang=ja` を付けると切り替�
 
 - ローカル: `index.html` をブラウザで開く
 
-## GitHub Pages で公開する
+## Web 版（GitHub Pages）
 
-`.github/workflows/pages.yml` で、プッシュするたびに GitHub Pages へ自動で公開されます。
-
-1. GitHub のリポジトリで **Settings → Pages** を開く
-2. **Build and deployment → Source** を **GitHub Actions** にする
-3. **Actions** タブで「Deploy to GitHub Pages」を実行する（以降はプッシュごとに自動で実行）
-
-公開 URL は `https://kazeellegard-dev.github.io/daruma_game/` です。
-iPhone の Safari で開き、共有ボタン →「ホーム画面に追加」すると全画面で遊べます（一度開けばオフラインでも遊べます）。
+リポジトリを Private にしたため、**2026-11-05 から Web 版は公開していません**（無料プランでは Private のリポジトリで GitHub Pages が使えない）。
+`.github/workflows/pages.yml` は、Actions 画面の「Run workflow」で動かす手動専用にしてあります。
+Public に戻すか有料プランにしたときは、**Settings → Pages → Source** を **GitHub Actions** にしてから実行します。公開 URL は `https://kazeellegard-dev.github.io/daruma_game/` です。
 
 ## iPhone / iPad アプリ版（App Store）
 
@@ -168,10 +163,10 @@ iPhone の Safari で開き、共有ボタン →「ホーム画面に追加」�
 
 ### ふだんの開発の流れ
 
-1. `index.html` を直して push → GitHub Pages の Web 版で動作確認（今まで通り）
+1. テスト用のブランチ（例 `claude/test-<内容>`）で `index.html` を直し、手元のブラウザ・確認用ページで動作確認
 2. アプリに出したくなったら `package.json` の `version` を上げる（例 `1.0.0` → `1.1.0`）
-3. **Actions → iOS アプリ → Run workflow** を実行 → 10〜30 分ほどで TestFlight に届く
-4. TestFlight アプリで実機確認 → App Store Connect で審査に提出
+3. **Actions → iOS アプリ → Run workflow** で**テスト用のブランチ**を選んで実行 → 10〜30 分ほどで TestFlight に届く
+4. TestFlight アプリで実機確認 → OK なら公開用のブランチ（`claude/jolly-rubin-n62bdw`）に取り込み、App Store Connect で審査に提出
 
 `ios/` などを変えて push したときは、署名なしでビルドできるかだけを自動で確認します。
 
