@@ -5,7 +5,7 @@ const [,, name, vw, vh, dpr, stageNo] = process.argv;
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: +vw, height: +vh }, deviceScaleFactor: +dpr });
   await ctx.addInitScript(() => {
-    try { localStorage.setItem('nekoDaruma.collection.v1', JSON.stringify({ cats: ['tora'], hammers: ['wood'], cat: 'tora', hammer: 'wood', fresh: [] })); } catch (e) {}
+    try { localStorage.setItem('nekoDaruma.collection.v1', JSON.stringify({ cats: ['tora'], hammers: ['wood'], cat: 'tora', hammer: 'wood', fresh: [] })); localStorage.setItem('nekoDaruma.save.v2', JSON.stringify({ tut: 1 })); } catch (e) {}
     document.addEventListener('DOMContentLoaded', () => {
       const st = document.createElement('style');
       st.textContent = '.topbtns,.bagbtn,.overlay{display:none!important}';

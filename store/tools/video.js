@@ -16,7 +16,7 @@ const COLL = JSON.stringify({ cats: ['tora', 'shiro', 'kuro', 'mike', 'saba', 's
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 8 / 3, isMobile: true, hasTouch: true });
   await ctx.addInitScript(coll => {
-    try { localStorage.setItem('nekoDaruma.collection.v1', coll); } catch (e) {}
+    try { localStorage.setItem('nekoDaruma.collection.v1', coll); localStorage.setItem('nekoDaruma.save.v2', JSON.stringify({ tut: 1, open: 14, coins: 320, darumas: [0, 1] })); } catch (e) {}
     // 時計を止めて、__step() で 1 コマずつ進める
     let now = 0; const q = [];
     performance.now = () => now;

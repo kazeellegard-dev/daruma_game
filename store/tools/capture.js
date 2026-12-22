@@ -16,7 +16,7 @@ const RANK = JSON.stringify([
 const COLL = JSON.stringify({ cats: ['tora', 'shiro', 'kuro', 'mike', 'siam'], hammers: ['wood', 'pico', 'candy'], cat: 'tora', hammer: 'wood', fresh: [] });
 
 async function play(p, stageNo, score) {
-  await p.click('#startBtn', { force: true });
+  await p.evaluate(() => __neko.startGame());
   await sleep(200);
   await p.evaluate(([s, sc]) => { __neko.setStage(s - 1); __neko.nextStage(); __neko.setScore(sc); __neko.setMiniAt(999); }, [stageNo, score]);
   for (let i = 0; i < 60 && (await p.evaluate(() => __neko.state)) !== 'play'; i++) await sleep(100);
@@ -66,10 +66,19 @@ const SCENES = {
     for (let i = 0; i < 50 && (await p.evaluate(() => __neko.reward && __neko.reward.phase)) !== 'show'; i++) await sleep(100);
     await sleep(500);
   },
+  async map(p) {
+    await p.evaluate(() => __neko.openMap());
+    await sleep(700);
+  },
+  async fever(p) {
+    await play(p, 12, 9860);
+    await p.evaluate(() => __neko.setFever(99));
+    await perfect(p); await sleep(500); await perfect(p); await sleep(160);
+  },
   async collection(p) {
-    await p.click('#collBtn', { force: true });
+    await p.evaluate(() => __neko.openColl());
     await sleep(500);
-    await p.evaluate(() => { const s = [...document.querySelectorAll('#catGrid .slot')]; s[5] && s[5].click(); });
+    await p.evaluate(() => { const s = [...document.querySelectorAll('#collGrid > *')]; s[5] && s[5].click(); });
     await sleep(300);
   },
 };
@@ -82,7 +91,7 @@ const SCENES = {
       if (only && only !== sname) continue;
       const ctx = await b.newContext({ viewport: d.viewport, deviceScaleFactor: d.deviceScaleFactor, isMobile: true, hasTouch: true });
       await ctx.addInitScript(([rank, coll, sat, sab]) => {
-        try { localStorage.setItem('nekoDaruma.ranking.v1', rank); localStorage.setItem('nekoDaruma.collection.v1', coll); } catch (e) {}
+        try { localStorage.setItem('nekoDaruma.ranking.v1', rank); localStorage.setItem('nekoDaruma.collection.v1', coll); localStorage.setItem('nekoDaruma.save.v2', JSON.stringify({ tut: 1, open: 14, coins: 320, darumas: [0, 1] })); } catch (e) {}
         document.addEventListener('DOMContentLoaded', () => {
           const st = document.documentElement.style;
           st.setProperty('--sat', sat + 'px'); st.setProperty('--sab', sab + 'px');
