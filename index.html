@@ -1925,12 +1925,13 @@ function todayTower() { const k = dayKey(), s = daySeed(k); return { day: k, see
 function dailyStreak() { let n = 0, i = (save.daily[dayKey()] || {}).ok ? 0 : -1; while ((save.daily[dayKey(i)] || {}).ok) { n++; i--; } return n; }
 
 // ---------- ねこカプセル（かぶりなし） ----------
+const CAP_COST = 200; // どの機械も同じ値段
 const CAPS = [
-  { id: 1, cost: 100, name: T('ねこ', 'Cats'), title: T('ねこカプセル', 'Cat Capsules'), col: ['#ff6f82', '#e5344b', '#a81a35'], trim: '#ffd45a' },
-  { id: 2, cost: 150, name: T('おまつり', 'Festival'), title: T('おまつりカプセル', 'Festival Capsules'), col: ['#ffb06a', '#f0722a', '#b0420f'], trim: '#e5344b' },
-  { id: 3, cost: 200, name: T('おやつ', 'Snacks'), title: T('おやつカプセル', 'Snack Capsules'), col: ['#ffb3d0', '#f0709f', '#b83e70'], trim: '#fff3d8' },
-  { id: 4, cost: 200, name: T('うみとゆき', 'Ocean'), title: T('うみとゆきカプセル', 'Ocean Capsules'), col: ['#86d6f5', '#2f9bd4', '#1a639c'], trim: '#fff' },
-  { id: 5, cost: 250, name: T('うちゅう', 'Space'), title: T('うちゅうカプセル', 'Space Capsules'), col: ['#a585f0', '#6a43c4', '#3d2280'], trim: '#ffe27a' },
+  { id: 1, cost: CAP_COST, name: T('ねこ', 'Cats'), title: T('ねこカプセル', 'Cat Capsules'), col: ['#ff6f82', '#e5344b', '#a81a35'], trim: '#ffd45a' },
+  { id: 2, cost: CAP_COST, name: T('おまつり', 'Festival'), title: T('おまつりカプセル', 'Festival Capsules'), col: ['#ffb06a', '#f0722a', '#b0420f'], trim: '#e5344b' },
+  { id: 3, cost: CAP_COST, name: T('おやつ', 'Snacks'), title: T('おやつカプセル', 'Snack Capsules'), col: ['#ffb3d0', '#f0709f', '#b83e70'], trim: '#fff3d8' },
+  { id: 4, cost: CAP_COST, name: T('うみとゆき', 'Ocean'), title: T('うみとゆきカプセル', 'Ocean Capsules'), col: ['#86d6f5', '#2f9bd4', '#1a639c'], trim: '#fff' },
+  { id: 5, cost: CAP_COST, name: T('うちゅう', 'Space'), title: T('うちゅうカプセル', 'Space Capsules'), col: ['#a585f0', '#6a43c4', '#3d2280'], trim: '#ffe27a' },
 ];
 const capOf = d => d.s || 1;
 function capItems(no) { // カプセルに入っているもの（じっせき・ひみつのごほうびはのぞく）
